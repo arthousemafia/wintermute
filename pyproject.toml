@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "manuscript-scanner"
+version = "0.1.0"
+description = "AI-powered manuscript image scanner using Claude vision"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.50.0",
+    "click>=8.1.0",
+]
+
+[project.scripts]
+manuscript-scanner = "manuscript_scanner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["manuscript_scanner*"]
